@@ -12,17 +12,17 @@ class BioMedicalConceptOutput(BaseModel):
     concept_id: Literal["C94866", "C54706", "C139218"]
 
 
-@patch("usdm_bc_mapper.llm.client")
+@patch("usdm_bc_mapper.llm.AsyncOpenAI")
 async def test_llm_biomedical_concept_selection(mock_client):
     """Test that the LLM can correctly select a biomedical concept based on user input."""
     # Mock the OpenAI response
     mock_response = MagicMock()
-    mock_response.output_parsed = BioMedicalConceptOutput(
+    mock_response.choices[0].message.parsed = BioMedicalConceptOutput(
         analysis="Based on the user input 'Blood Pressure', this clearly refers to the measurement of blood pressure against blood vessel walls.",
         concept_id="C54706",
     )
 
-    mock_client.responses.parse = AsyncMock(return_value=mock_response)
+    mock_client.return_value.chat.completions.parse = AsyncMock(return_value=mock_response)
 
     system_prompt = """Choose the correct bio-medical concept id for the user given activity.
 
@@ -39,7 +39,7 @@ Give your analysis, supporting your decision to choose the specific bio-medical 
             {"role": "system", "content": system_prompt},
             {"role": "user", "content": "Blood Pressure"},
         ]),
-        output_model=BioMedicalConceptOutput,
+        schema=BioMedicalConceptOutput,
     )
 
     # Assertions on the output

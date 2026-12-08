@@ -31,7 +31,7 @@ The [USDM Biomedical Concept Mapper](https://github.com/AI-LENS/usdm-bc-mapper) 
 
 - **Automated Mapping**: Maps activities from USDM files to standardized biomedical concepts
 - **AI-Powered Search**: Uses Large Language Models (LLMs) to find the best matching CDISC concepts for given activities
-- **CDISC Integration**: Utilizes the latest [CDISC biomedical concepts](https://github.com/cdisc-org/COSMoS/blob/main/export/cdisc_biomedical_concepts_latest.csv) and [SDTM dataset specializations](https://github.com/cdisc-org/COSMoS/blob/main/export/cdisc_sdtm_dataset_specializations_latest.csv)
+- **CDISC catalogue**: Local search uses the Biomedical Concept and SDTM Dataset Specialization CSVs from the [CDISC COSMoS export at 41fdf29](https://github.com/cdisc-org/COSMoS/tree/41fdf29f50cfb6e233861bbcbc8e3b339dcea3b4/export). Both files include packages through 2 November 2026.
 - **Batch Processing**: Processes entire USDM study files and generates mapped outputs
 
 ### Key Features
